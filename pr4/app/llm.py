@@ -6,8 +6,7 @@
 і нічого не знає ані про провайдера, ані про склад повідомлень. Схема
 відповіді та її перевірка — в `app/schema.py`.
 
-Функції нижче — заготовки. Реалізуйте їх самі, ухваливши по дорозі
-рішення з розділу 2 практичної роботи:
+Рішення з розділу 2 практичної роботи:
 
 * що входить до системної інструкції: роль, обмеження, формат, приклади
   межових випадків — і які саме приклади;
@@ -24,6 +23,7 @@
 доступу — секрет.
 """
 
+import copy
 import json
 import logging
 import os
@@ -48,7 +48,6 @@ if not logger.handlers:
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     logger.addHandler(handler)
 
-BASE_URL = os.getenv("LLM_BASE_URL")
 API_KEY = os.getenv("LLM_API_KEY")
 MODEL = os.getenv("LLM_MODEL")
 
@@ -66,7 +65,17 @@ def get_client():
     """Повернути готовий до роботи клієнт сервісу Gemini."""
     if not API_KEY or not MODEL:
         raise LLMError("Налаштування LLM_API_KEY або LLM_MODEL відсутні.")
-    return genai.Client(api_key=API_KEY)
+    return genai.Client(
+        api_key=API_KEY,
+        http_options=types.HttpOptions(
+            timeout=int(TIMEOUT * 1000),
+            retry_options=types.HttpRetryOptions(
+                attempts=2,
+                initial_delay=1,
+                max_delay=2,
+            ),
+        ),
+    )
 
 
 def estimate_tokens(text: str) -> int:
@@ -77,65 +86,69 @@ def estimate_tokens(text: str) -> int:
     return max(1, int(len(raw) / 2.8))
 
 
-def _summarize_history(turns: list[dict]) -> str:
-    details: list[str] = []
-    for turn in turns:
-        text = str(turn.get("content", "") or "").strip()
-        if not text:
-            continue
-        match = re.search(r"\b\d{6}\b", text)
-        if match:
-            details.append(f"номер замовлення {match.group(0)}")
-        product_match = re.search(r"(навушники|телефон|смартфон|книга|зарядка|рюкзак|клавіатура|мікрофон|блок живлення)", text.lower())
-        if product_match:
-            details.append(f"товар: {product_match.group(1)}")
-    if not details:
-        return "попередні повідомлення без важливих фактів"
-    return "; ".join(details[:3])
-
-
 def fit_budget(history: list[dict], budget: int) -> list[dict]:
-    """Повернути історію в межах бюджету, зберігаючи перший і останні репліки."""
+    """Скоротити історію до бюджету, зберігши знайдені номери й недавні репліки."""
     turns: list[dict] = []
     for entry in history or []:
         if not isinstance(entry, dict):
             continue
-        role = str(entry.get("role", "user"))
+        role = entry.get("role")
+        if role not in {"user", "assistant"}:
+            continue
         content = str(entry.get("content", "") or "").strip()
         if content:
             turns.append({"role": role, "content": content})
 
-    if not turns:
+    if not turns or budget <= 0:
         return []
-    if budget <= 0:
-        return turns[-2:]
 
-    kept = [turns[0]]
-    recent = turns[-6:]
-    for turn in recent:
-        if turn not in kept:
-            kept.append(turn)
+    def cost(items: list[dict]) -> int:
+        return sum(estimate_tokens(json.dumps(item, ensure_ascii=False)) for item in items)
 
-    if len(turns) > len(kept):
-        summary = _summarize_history(turns[1:-6] if len(turns) > 6 else turns[1:])
-        kept.insert(1, {"role": "assistant", "content": f"Короткий підсумок: {summary}."})
+    if cost(turns) <= budget:
+        return turns
 
-    while sum(estimate_tokens(json.dumps(turn, ensure_ascii=False)) for turn in kept) > budget and len(kept) > 2:
-        for index in range(1, len(kept) - 1):
-            del kept[index]
-            break
+    order_numbers = list(dict.fromkeys(
+        number
+        for turn in turns
+        for number in re.findall(r"(?<!\d)\d{6}(?!\d)", turn["content"])
+    ))
+    products = list(dict.fromkeys(
+        match.group(1).lower()
+        for turn in turns
+        if (match := re.search(
+            r"(навушники|телефон|смартфон|книга|зарядка|рюкзак|клавіатура|мікрофон|блок живлення)",
+            turn["content"],
+            re.IGNORECASE,
+        ))
+    ))
+    facts = []
+    if order_numbers:
+        facts.append(f"номери замовлень: {', '.join(order_numbers[:8])}")
+    if products:
+        facts.append(f"товари: {', '.join(products[:8])}")
 
-    return kept
+    summary = []
+    if facts:
+        summary = [{
+            "role": "user",
+            "content": "Збережені факти з попередньої розмови: " + "; ".join(facts) + ".",
+        }]
+    if cost(summary) > budget:
+        summary = []
+
+    selected_indexes: set[int] = set()
+    for index in range(len(turns) - 1, -1, -1):
+        indexes = sorted({*selected_indexes, index})
+        candidate = [*summary, *(turns[item] for item in indexes)]
+        if cost(candidate) <= budget:
+            selected_indexes.add(index)
+
+    return [*summary, *(turns[index] for index in sorted(selected_indexes))]
 
 
 def build_messages(message: str, history: list[dict], context: str) -> list[dict]:
     """Скласти список повідомлень для моделі: інструкція, правила, історія, поточне звернення."""
-    context_tokens = estimate_tokens(context)
-    message_tokens = estimate_tokens(message)
-    reserved_tokens = 350
-    history_budget = max(300, TOKEN_BUDGET - context_tokens - message_tokens - reserved_tokens)
-    limited_history = fit_budget(history, history_budget)
-
     system_prompt = (
         "Ти — помічник служби підтримки інтернет-магазину. "
         "Роби відповіді лише на основі rules з context.md. Якщо правила чітко дають відповідь, "
@@ -146,14 +159,27 @@ def build_messages(message: str, history: list[dict], context: str) -> list[dict
         "Формат результату: {reply: string, topic: enum['order','delivery','payment','returns','warranty','general','other'], "
         "grounded: boolean, needs_clarification: boolean, escalate_to_operator: boolean, order_number: string|null}. "
         "Відповідь має бути українською мовою, короткою, зрозумілою користувачеві, не перевищувати 3 речення. "
-        "Якщо клієнт описав проблему, а правила її не вміщують, встанови grounded=false, escalate_to_operator=false, needs_clarification=false, topic='general'. "
+        "Якщо правила не дають відповіді, встанови grounded=false і запропонуй звернутися до оператора; тему визнач за зверненням. "
         "Якщо інформації недостатньо для відповіді, постав needs_clarification=true, grounded=false і попроси уточнити без вигадування. "
         "Якщо питання потребує участі оператора, постав escalate_to_operator=true. "
-        "Приклад 1: {'reply':'Ваше замовлення 482913 можна скасувати, доки воно ще в статусі “Готується”.', 'topic':'order', 'grounded':true, 'needs_clarification':false, 'escalate_to_operator':false, 'order_number':'482913'} "
-        "Приклад 2: {'reply':'У правилах немає інформації про повернення техніки після 14 днів. Для точного рішення потрібна консультація оператора.', 'topic':'returns', 'grounded':false, 'needs_clarification':false, 'escalate_to_operator':true, 'order_number':null} "
-        "Приклад 3: {'reply':'Я не можу визначити, який саме товар пошкоджений. Вкажіть номер замовлення або назву товару.', 'topic':'general', 'grounded':false, 'needs_clarification':true, 'escalate_to_operator':false, 'order_number':null} "
+        "Приклад 1: {\"reply\":\"Замовлення можна скасувати, доки воно має статус Готується.\",\"topic\":\"order\",\"grounded\":true,\"needs_clarification\":false,\"escalate_to_operator\":false,\"order_number\":null}. "
+        "Приклад 2: {\"reply\":\"У правилах немає інформації про це. Зверніться до оператора.\",\"topic\":\"returns\",\"grounded\":false,\"needs_clarification\":false,\"escalate_to_operator\":true,\"order_number\":null}. "
+        "Приклад 3: {\"reply\":\"Уточніть номер замовлення, будь ласка.\",\"topic\":\"order\",\"grounded\":false,\"needs_clarification\":true,\"escalate_to_operator\":false,\"order_number\":null}. "
         "Пам'ятай: жодних пояснень навколо JSON, жодних Markdown-блоків, лише чистий JSON."
     )
+    base_tokens = (
+        estimate_tokens(system_prompt)
+        + estimate_tokens("Правила магазину (context.md):\n")
+        + estimate_tokens(context)
+        + estimate_tokens("Поточне звернення клієнта:\n")
+        + estimate_tokens(message)
+    )
+    if base_tokens > TOKEN_BUDGET:
+        raise LLMError(
+            "Системна інструкція, правила й поточне звернення перевищують "
+            "LLM_TOKEN_BUDGET; збільште бюджет або скоротіть контекст."
+        )
+    limited_history = fit_budget(history, TOKEN_BUDGET - base_tokens)
 
     messages: list[dict] = [{"role": "system", "content": system_prompt}]
     messages.append({"role": "user", "content": f"Правила магазину (context.md):\n{context}"})
@@ -163,6 +189,18 @@ def build_messages(message: str, history: list[dict], context: str) -> list[dict
 
     messages.append({"role": "user", "content": f"Поточне звернення клієнта:\n{message}"})
     return messages
+
+
+def provider_schema() -> dict:
+    """Return Gemini-compatible JSON Schema; local validation stays stricter."""
+    schema = copy.deepcopy(output_schema())
+    schema.pop("$schema", None)
+    schema["properties"]["reply"].pop("minLength", None)
+    schema["properties"]["reply"].pop("maxLength", None)
+    schema["properties"]["order_number"] = {
+        "anyOf": [{"type": "string"}, {"type": "null"}],
+    }
+    return schema
 
 
 def log_invalid_response(model_name: str, raw: str, reason: str) -> None:
@@ -177,70 +215,82 @@ def ask(message: str, history: list[dict], context: str) -> dict:
         raise LLMError("Порожнє повідомлення клієнта.")
 
     client = get_client()
-    schema = output_schema()
     started = time.perf_counter()
     last_error = None
     last_raw = ""
-    model_candidates = [
-        "gemini-3.5-flash-lite",
-        MODEL,
-        "gemini-3.8-flash",
+    model_name = MODEL
+    request_messages = build_messages(message, history, context)
+    system_instruction = request_messages[0]["content"]
+    contents = [
+        types.Content(
+            role="model" if item["role"] == "assistant" else "user",
+            parts=[types.Part.from_text(text=item["content"])],
+        )
+        for item in request_messages[1:]
     ]
-    seen_models: set[str] = set()
-    ordered_models: list[str] = []
-    for model_name in model_candidates:
-        if not model_name or model_name in seen_models:
-            continue
-        seen_models.add(model_name)
-        ordered_models.append(model_name)
 
     for attempt in range(2):
-        for model_name in ordered_models:
-            request_messages = build_messages(message, history, context)
-            prompt_text = "\n\n".join(f"{entry['role']}: {entry['content']}" for entry in request_messages)
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_instruction,
+                    temperature=TEMPERATURE,
+                    max_output_tokens=MAX_TOKENS,
+                    response_mime_type="application/json",
+                    response_json_schema=provider_schema(),
+                ),
+            )
+        except Exception as exc:
+            status = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+            logger.error(
+                "llm_service_error model=%s exception=%s status=%s",
+                model_name,
+                type(exc).__name__,
+                status,
+            )
+            if status in {401, 403}:
+                reason = "Помилка автентифікації LLM-сервісу. Перевірте API-ключ."
+            elif status == 429:
+                reason = "Перевищено ліміт запитів LLM-сервісу. Спробуйте пізніше."
+            elif isinstance(exc, TimeoutError) or "timeout" in type(exc).__name__.lower():
+                reason = "Час очікування відповіді LLM-сервісу вичерпано."
+            elif isinstance(status, int) and status >= 500:
+                reason = "LLM-сервіс тимчасово недоступний."
+            else:
+                reason = f"Помилка доступу до LLM-сервісу ({type(exc).__name__})."
+            raise LLMError(reason) from exc
 
-            try:
-                response = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt_text,
-                    config=types.GenerateContentConfig(
-                        temperature=TEMPERATURE,
-                        max_output_tokens=MAX_TOKENS,
-                        response_mime_type="application/json",
-                    ),
-                )
-                raw = (getattr(response, "text", "") or "").strip()
-                last_raw = raw
-                data = validate(raw)
-                usage_metadata = getattr(response, "usage_metadata", None)
-                elapsed = time.perf_counter() - started
-                return {
-                    "result": data,
-                    "model": model_name,
-                    "elapsed": round(elapsed, 3),
-                    "usage": {
-                        "prompt_tokens": int(getattr(usage_metadata, "prompt_token_count", 0) or 0),
-                        "completion_tokens": int(getattr(usage_metadata, "candidates_token_count", 0) or 0),
-                        "total_tokens": int(getattr(usage_metadata, "total_token_count", 0) or 0),
-                    },
-                }
-            except (ValueError, TypeError) as exc:
-                last_error = exc
-                log_invalid_response(model_name, last_raw, str(exc))
-                if attempt == 1:
-                    print(f"Невалідна відповідь моделі: {last_raw[:300]}")
-                    break
-                prompt_text += "\n\nuser: Попередня відповідь не пройшла перевірку схеми. Поверни тільки валідний JSON за схемою без коментарів."
+        raw = (getattr(response, "text", "") or "").strip()
+        last_raw = raw
+        try:
+            data = validate(raw)
+        except (ValueError, TypeError) as exc:
+            last_error = exc
+            log_invalid_response(model_name, raw, str(exc))
+            if attempt == 0:
+                contents.append(types.Content(
+                    role="user",
+                    parts=[types.Part.from_text(
+                        text=f"Попередня відповідь не пройшла локальну перевірку: {exc}. "
+                        "Виправ її та поверни лише валідний JSON."
+                    )],
+                ))
                 continue
-            except Exception as exc:  # noqa: BLE001 - суть тут у відстеженні сервісної помилки
-                last_error = exc
-                logger.error("llm_service_error model=%s error=%s", model_name, exc)
-                if attempt == 1:
-                    raise LLMError(f"Помилка доступу до LLM-сервісу: {exc}") from exc
-                continue
-
-        if last_error is not None and attempt == 1:
             break
 
-    logger.error("llm_failed_after_retries error=%s last_raw=%s", last_error, last_raw[:500])
-    raise LLMError(f"Модель повернула невалідну відповідь або сервіс не відповів: {last_error}")
+        usage_metadata = getattr(response, "usage_metadata", None)
+        return {
+            "result": data,
+            "model": model_name,
+            "elapsed": round(time.perf_counter() - started, 3),
+            "usage": {
+                "prompt_tokens": int(getattr(usage_metadata, "prompt_token_count", 0) or 0),
+                "completion_tokens": int(getattr(usage_metadata, "candidates_token_count", 0) or 0),
+                "total_tokens": int(getattr(usage_metadata, "total_token_count", 0) or 0),
+            },
+        }
+
+    logger.error("llm_failed_after_retries model=%s raw=%s", model_name, last_raw[:500])
+    raise LLMError("Модель двічі повернула відповідь, що не пройшла перевірку JSON Schema.") from last_error

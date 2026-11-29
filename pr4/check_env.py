@@ -23,13 +23,11 @@ import sys
 import time
 
 MIN_PYTHON = (3, 10)
-PACKAGES = ("openai", "dotenv", "fastapi", "uvicorn", "pydantic")
-OPTIONAL_PACKAGES = ("jsonschema",)
-SETTINGS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")
+PACKAGES = ("google.genai", "dotenv", "fastapi", "uvicorn", "pydantic", "jsonschema")
+SETTINGS = ("LLM_API_KEY", "LLM_MODEL")
 OPTIONAL_SETTINGS = ("LLM_TOKEN_BUDGET",)
 
 HINTS = {
-    "LLM_BASE_URL": "не задано: скопіюйте .env.example у .env",
     "LLM_API_KEY": "не задано: візьміть ключ у Google AI Studio (aistudio.google.com) "
                    "і впишіть його в .env",
     "LLM_MODEL": "не задано: назву моделі дивіться в Google AI Studio",
@@ -83,13 +81,6 @@ def check_packages() -> bool:
             ok = False
         else:
             report(True, f"пакет {name}", "")
-    for name in OPTIONAL_PACKAGES:
-        try:
-            importlib.import_module(name)
-        except ImportError:
-            note(f"пакет {name}", "не встановлено; потрібен лише якщо схему пишете вручну як JSON")
-        else:
-            report(True, f"пакет {name}", "")
     return ok
 
 
@@ -136,7 +127,14 @@ def check_call() -> bool:
         report(False, "пробний запит", "перевірку пропущено: налаштування неповні")
         return False
 
-    client = genai.Client(api_key=api_key)
+    timeout = float(os.getenv("LLM_TIMEOUT", "30"))
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(
+            timeout=int(timeout * 1000),
+            retry_options=types.HttpRetryOptions(attempts=1),
+        ),
+    )
     prompt = PROBE_PROMPT
     started = time.perf_counter()
     try:
@@ -147,9 +145,9 @@ def check_call() -> bool:
                 temperature=0.2,
                 max_output_tokens=60,
                 response_mime_type="application/json",
+                response_json_schema=PROBE_SCHEMA,
             ),
         )
-        schema_accepted = True
     except Exception as exc:  # noqa: BLE001 — діагностика, показуємо все
         report(False, "пробний запит", f"збій ({type(exc).__name__}): {exc}")
         return False
@@ -162,9 +160,23 @@ def check_call() -> bool:
         data = None
 
     if data is not None:
-        report(True, "пробний запит", f"відповідь за {elapsed:.2f} с, JSON розібрано (схему прийнято): {data}")
+        from jsonschema import validate
+        try:
+            validate(instance=data, schema=PROBE_SCHEMA)
+        except Exception as exc:
+            report(False, "пробний запит", f"JSON не проходить схему: {exc}")
+            return False
+        report(True, "пробний запит", f"відповідь за {elapsed:.2f} с, JSON пройшов перевірку: {data}")
     else:
-        report(False, "пробний запит", f"схему прийнято, але відповідь не є JSON: {text[:80]!r}")
+        candidate = (getattr(answer, "candidates", None) or [None])[0]
+        finish_reason = getattr(candidate, "finish_reason", None)
+        prompt_feedback = getattr(answer, "prompt_feedback", None)
+        report(
+            False,
+            "пробний запит",
+            f"відповідь не є JSON: {text[:80]!r}; "
+            f"finish_reason={finish_reason}; prompt_feedback={prompt_feedback}",
+        )
 
     usage_metadata = getattr(answer, "usage_metadata", None)
     if usage_metadata:

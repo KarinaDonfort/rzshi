@@ -1,10 +1,11 @@
 """Веб-рівень застосунку: сторінка діалогу і JSON-ендпоінт."""
 
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import llm
 
@@ -17,7 +18,7 @@ CONTEXT_FILE = Path(__file__).parent.parent / "context.md"
 class Turn(BaseModel):
     """Одна репліка розмови: `user` — клієнт, `assistant` — помічник."""
 
-    role: str
+    role: Literal["user", "assistant"]
     content: str
 
 
@@ -25,7 +26,7 @@ class ChatRequest(BaseModel):
     """Те, що надсилає сторінка: нове повідомлення й розмову до нього."""
 
     message: str
-    history: list[Turn] = []
+    history: list[Turn] = Field(default_factory=list)
 
 
 def load_context() -> str:
