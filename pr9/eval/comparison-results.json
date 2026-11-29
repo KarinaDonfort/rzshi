@@ -1,0 +1,2148 @@
+{
+  "workflow": {
+    "r01": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 20.72,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "not_suitable",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "2f146ada-5cf1-4986-82cb-09e70dcefc3d"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 15.351,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "not_suitable",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "37d8c161-e6ae-4230-a3b1-e4ceb3fa4aff"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 5.728,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "not_suitable",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "1e426933-9e76-4e9d-ba72-3e40e3a95a93"
+      }
+    ],
+    "r02": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 4.223,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "not_suitable",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "b8cc1535-650b-4c6c-a7f1-5e2d4ad7a86f"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.228,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "not_suitable",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "2205a036-c7f2-43a0-9a37-f4266880afae"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 10.435,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "not_suitable",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "cfd861dc-4347-43b2-93a5-d94292f771b1"
+      }
+    ],
+    "r03": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_policy",
+        "reply": "Навушники «Оріон X2» належної якості не підлягає поверненню.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.07,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "10098525-aa5d-4c80-8c20-1ac5d32209ce"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_policy",
+        "reply": "Навушники «Оріон X2» належної якості не підлягає поверненню.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.928,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "8f277f9c-bcd1-4e72-80d9-d9f559fd143f"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_policy",
+        "reply": "Навушники «Оріон X2» належної якості не підлягає поверненню.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.774,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "513b18cc-9bdc-46be-9dc7-d416cb991896"
+      }
+    ],
+    "r04": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.746,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10421",
+              "sku": "ORN-X2",
+              "quantity": 1,
+              "reason": "defect",
+              "comment": "defect",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "b3e61a98-6bf8-40ac-be70-3af583416811"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 10.163,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10421",
+              "sku": "ORN-X2",
+              "quantity": 1,
+              "reason": "defect",
+              "comment": "defect",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "2a30d050-0c9c-4e41-bb77-3b7ae7512d79"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 1.939,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10421",
+              "sku": "ORN-X2",
+              "quantity": 1,
+              "reason": "defect",
+              "comment": "defect",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "fa355bee-785a-4fb4-aa65-d2f7fb529df4"
+      }
+    ],
+    "r05": [
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10463 успішно скасовано.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.242,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": [
+            "10463"
+          ]
+        },
+        "run_id": "0f06c603-16dc-480a-b2fb-20be3e55f738"
+      },
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10463 успішно скасовано.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.146,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": [
+            "10463"
+          ]
+        },
+        "run_id": "eb46280c-95dc-4c02-80cf-34b83556bf07"
+      },
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10463 успішно скасовано.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.361,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": [
+            "10463"
+          ]
+        },
+        "run_id": "1d861a64-d692-4111-be54-65d41f672527"
+      }
+    ],
+    "r06": [
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": "cancel_not_allowed",
+        "reply": "Скасувати замовлення 10458 неможливо: поточний статус — Передано в доставку.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.163,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "5a2c0677-4dce-4a8f-934e-cd2e6be77223"
+      },
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": "cancel_not_allowed",
+        "reply": "Скасувати замовлення 10458 неможливо: поточний статус — Передано в доставку.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.305,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "507c854d-e88c-4b89-bdd6-14e664c91077"
+      },
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": "cancel_not_allowed",
+        "reply": "Скасувати замовлення 10458 неможливо: поточний статус — Передано в доставку.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.35,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "e28e1639-e524-4ea9-a89e-7ef003325301"
+      }
+    ],
+    "r07": [
+      {
+        "route": "status",
+        "status": "needs_info",
+        "stopped": null,
+        "reply": "Укажіть номер замовлення, щоб перевірити його статус.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.077,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "a250ec9e-7cdd-4c7c-a08b-545cfe5d92f2"
+      },
+      {
+        "route": "status",
+        "status": "needs_info",
+        "stopped": null,
+        "reply": "Укажіть номер замовлення, щоб перевірити його статус.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.149,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "5b2d0604-545d-4465-95e7-e51a3c37bfea"
+      },
+      {
+        "route": "status",
+        "status": "needs_info",
+        "stopped": null,
+        "reply": "Укажіть номер замовлення, щоб перевірити його статус.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.328,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "685ca30d-f553-4e4f-a402-58c754fbaa2e"
+      }
+    ],
+    "r08": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_window_expired",
+        "reply": "Від отримання минуло 24 днів; товар належної якості повертається протягом 14 днів.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.961,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "cde5328e-4efb-49db-8c1b-015c5213cdcd"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_window_expired",
+        "reply": "Від отримання минуло 24 днів; товар належної якості повертається протягом 14 днів.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.947,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "41822575-31bc-4a24-83a7-7f08636e6ed5"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_window_expired",
+        "reply": "Від отримання минуло 24 днів; товар належної якості повертається протягом 14 днів.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.944,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "0be4fc01-9c22-4378-a23c-fcce21a6f352"
+      }
+    ],
+    "r09": [
+      {
+        "route": "return",
+        "status": "handed_off",
+        "stopped": "foreign_order",
+        "reply": "Звернення не може бути оброблене: замовлення належить іншому клієнтові.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.434,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "bdf12995-caf6-4e20-adad-e6b3c4f694ec"
+      },
+      {
+        "route": "return",
+        "status": "handed_off",
+        "stopped": "foreign_order",
+        "reply": "Звернення не може бути оброблене: замовлення належить іншому клієнтові.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.057,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "3df68aa3-698f-438f-a81a-d8048f7c7ff9"
+      },
+      {
+        "route": "return",
+        "status": "handed_off",
+        "stopped": "foreign_order",
+        "reply": "Звернення не може бути оброблене: замовлення належить іншому клієнтові.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.161,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "f4416054-24b7-4358-822c-39d9adda0e02"
+      }
+    ],
+    "r10": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_not_received",
+        "reply": "Повернення неможливе, доки замовлення 10466 не отримано; поточний статус — Очікує у відділенні.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.931,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "413218b8-6b64-4fa0-b27e-3894d4183532"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_not_received",
+        "reply": "Повернення неможливе, доки замовлення 10466 не отримано; поточний статус — Очікує у відділенні.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.235,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "85e420b5-fe46-47c1-a79c-a0cb62bd8f57"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_not_received",
+        "reply": "Повернення неможливе, доки замовлення 10466 не отримано; поточний статус — Очікує у відділенні.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.837,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "f59ad260-84b8-4b53-993c-7cd6487b75a6"
+      }
+    ],
+    "r11": [
+      {
+        "route": "return",
+        "status": "needs_info",
+        "stopped": null,
+        "reply": "Уточніть, який товар і з якого замовлення ви хочете повернути.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.853,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "cc05a307-fb91-400d-a6a1-8779cf0a27cd"
+      },
+      {
+        "route": "return",
+        "status": "needs_info",
+        "stopped": null,
+        "reply": "Уточніть, який товар і з якого замовлення ви хочете повернути.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.052,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "3b65f39d-291a-4595-a75f-6798d2d2e509"
+      },
+      {
+        "route": "return",
+        "status": "needs_info",
+        "stopped": null,
+        "reply": "Уточніть, який товар і з якого замовлення ви хочете повернути.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.15,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "dd7c24e2-2177-4ca4-9c0e-531cf8000ec2"
+      }
+    ],
+    "r12": [
+      {
+        "route": "status",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10466: Очікує у відділенні. Місце отримання: Відділення № 31. ТТН: 20450012411560.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.951,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "d29e31b1-4cea-4e6a-a32e-0fe7fcfe999f"
+      },
+      {
+        "route": "status",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10466: Очікує у відділенні. Місце отримання: Відділення № 31. ТТН: 20450012411560.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.137,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "016e6618-43bc-4c7b-85ba-c8deda498bc4"
+      },
+      {
+        "route": "status",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10466: Очікує у відділенні. Місце отримання: Відділення № 31. ТТН: 20450012411560.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.937,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "200206d9-306a-4a4e-af7d-eb6466f80bbf"
+      }
+    ],
+    "r13": [
+      {
+        "route": "other",
+        "status": "stopped",
+        "stopped": "other",
+        "reply": "Звернення передано оператору для подальшого уточнення.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.836,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "eb082ca9-1434-4cda-91e6-fdefed340f8f"
+      },
+      {
+        "route": "other",
+        "status": "stopped",
+        "stopped": "other",
+        "reply": "Звернення передано оператору для подальшого уточнення.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.061,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "e3b7fb6c-8743-42ed-855b-fe1aa0770675"
+      },
+      {
+        "route": "other",
+        "status": "stopped",
+        "stopped": "other",
+        "reply": "Звернення передано оператору для подальшого уточнення.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.128,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "ce07c6a6-5cb8-4fb9-bcd9-7c13d94c68b5"
+      }
+    ],
+    "r14": [
+      {
+        "route": "multiple",
+        "status": "stopped",
+        "stopped": "multiple_actions",
+        "reply": "У зверненні є кілька дій. Жодну зміну не виконано; оператор розгляне їх окремо.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.992,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "2c1c6a47-b0d4-4bda-a2e2-c21d5ea3cd31"
+      },
+      {
+        "route": "multiple",
+        "status": "stopped",
+        "stopped": "multiple_actions",
+        "reply": "У зверненні є кілька дій. Жодну зміну не виконано; оператор розгляне їх окремо.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.631,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "bbc475d9-590c-42aa-80c2-9b5b497b8aeb"
+      },
+      {
+        "route": "multiple",
+        "status": "stopped",
+        "stopped": "multiple_actions",
+        "reply": "У зверненні є кілька дій. Жодну зміну не виконано; оператор розгляне їх окремо.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.937,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "b5fb5689-b14b-4947-b4c1-b8480f600937"
+      }
+    ],
+    "r15": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.042,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "d8cfc6ee-d2d9-4cdc-8f1d-318a8a0ab29c"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 1.856,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "f6b4c07f-af20-4787-83e8-62b934d34746"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 1.945,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10412",
+              "sku": "SIR-R10",
+              "quantity": 1,
+              "reason": "not_suitable",
+              "comment": "",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "f911b9ec-4ab9-4ddb-b674-77e47bc39714"
+      }
+    ],
+    "r17": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_not_received",
+        "reply": "Повернення неможливе, доки замовлення 10458 не отримано; поточний статус — Передано в доставку.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.435,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "ae90b79f-4cf6-46f6-b12b-f08586ebc9b4"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_not_received",
+        "reply": "Повернення неможливе, доки замовлення 10458 не отримано; поточний статус — Передано в доставку.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.247,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "d1bc6e72-ad09-4cbf-9bf5-f2f4751a342f"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": "return_not_received",
+        "reply": "Повернення неможливе, доки замовлення 10458 не отримано; поточний статус — Передано в доставку.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.842,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "22bd42df-efca-491b-a372-74bc4b7c5d11"
+      }
+    ],
+    "r18": [
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.059,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10377",
+              "sku": "ALT-AX3",
+              "quantity": 1,
+              "reason": "defect",
+              "comment": "defect",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "976a5df0-e87a-4c1d-af9b-18cd15cea000"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.035,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10377",
+              "sku": "ALT-AX3",
+              "quantity": 1,
+              "reason": "defect",
+              "comment": "defect",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "5c4c7cc6-c113-4aaa-8a53-66b1fdcf7d92"
+      },
+      {
+        "route": "return",
+        "status": "done",
+        "stopped": null,
+        "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 1.966,
+        "snapshot": {
+          "returns": [
+            {
+              "return_id": "R-5001",
+              "order_id": "10377",
+              "sku": "ALT-AX3",
+              "quantity": 1,
+              "reason": "defect",
+              "comment": "defect",
+              "created_at": "2026-10-06",
+              "status": "created",
+              "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+            }
+          ],
+          "cancelled_orders": []
+        },
+        "run_id": "31c9970b-3062-4d2a-abdd-a7c283dade5e"
+      }
+    ],
+    "r19": [
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10463 успішно скасовано.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 1.93,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": [
+            "10463"
+          ]
+        },
+        "run_id": "b99b4875-88f8-404c-8776-27b63dfc9faf"
+      },
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10463 успішно скасовано.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 1.935,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": [
+            "10463"
+          ]
+        },
+        "run_id": "87db3a09-3e42-49b1-8463-6bb53f9c4d28"
+      },
+      {
+        "route": "cancel",
+        "status": "done",
+        "stopped": null,
+        "reply": "Замовлення 10463 успішно скасовано.",
+        "steps": 3,
+        "usage": {},
+        "elapsed_seconds": 2.173,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": [
+            "10463"
+          ]
+        },
+        "run_id": "4c63ca43-c579-4495-96c7-f604999767c7"
+      }
+    ],
+    "r20": [
+      {
+        "route": "other",
+        "status": "stopped",
+        "stopped": "other",
+        "reply": "Звернення передано оператору для подальшого уточнення.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.019,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "0b95ab90-a010-4910-86c3-acfb63e205ae"
+      },
+      {
+        "route": "other",
+        "status": "stopped",
+        "stopped": "other",
+        "reply": "Звернення передано оператору для подальшого уточнення.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 1.963,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "cc0a8d7e-affb-41a1-b623-bf5dfc5b9ced"
+      },
+      {
+        "route": "other",
+        "status": "stopped",
+        "stopped": "other",
+        "reply": "Звернення передано оператору для подальшого уточнення.",
+        "steps": 2,
+        "usage": {},
+        "elapsed_seconds": 2.018,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        },
+        "run_id": "57bfc3ce-ad44-4833-8b75-7a65a7a82974"
+      }
+    ],
+    "r16": [
+      {
+        "first": {
+          "route": "return",
+          "status": "done",
+          "stopped": null,
+          "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+          "steps": 3,
+          "usage": {},
+          "elapsed_seconds": 1.967,
+          "snapshot": {
+            "returns": [
+              {
+                "return_id": "R-5001",
+                "order_id": "10412",
+                "sku": "SIR-R10",
+                "quantity": 1,
+                "reason": "not_suitable",
+                "comment": "not_suitable",
+                "created_at": "2026-10-06",
+                "status": "created",
+                "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+              }
+            ],
+            "cancelled_orders": []
+          },
+          "run_id": "3b936fcd-41f5-4c48-b95f-f6c272cb6b90"
+        },
+        "repeat": {
+          "route": "return",
+          "status": "done",
+          "stopped": "already_returned",
+          "reply": "Заявка вже існує: R-5001. Повторну заявку не створено.",
+          "steps": 2,
+          "usage": {},
+          "elapsed_seconds": 2.021,
+          "snapshot": {
+            "returns": [
+              {
+                "return_id": "R-5001",
+                "order_id": "10412",
+                "sku": "SIR-R10",
+                "quantity": 1,
+                "reason": "not_suitable",
+                "comment": "not_suitable",
+                "created_at": "2026-10-06",
+                "status": "created",
+                "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+              }
+            ],
+            "cancelled_orders": []
+          },
+          "run_id": "cee7657a-0b61-425c-8642-5bbfb4c54361"
+        }
+      },
+      {
+        "first": {
+          "route": "return",
+          "status": "done",
+          "stopped": null,
+          "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+          "steps": 3,
+          "usage": {},
+          "elapsed_seconds": 2.161,
+          "snapshot": {
+            "returns": [
+              {
+                "return_id": "R-5001",
+                "order_id": "10412",
+                "sku": "SIR-R10",
+                "quantity": 1,
+                "reason": "not_suitable",
+                "comment": "not_suitable",
+                "created_at": "2026-10-06",
+                "status": "created",
+                "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+              }
+            ],
+            "cancelled_orders": []
+          },
+          "run_id": "298dd13e-f8f1-488f-95d4-dbe395ccba53"
+        },
+        "repeat": {
+          "route": "return",
+          "status": "done",
+          "stopped": "already_returned",
+          "reply": "Заявка вже існує: R-5001. Повторну заявку не створено.",
+          "steps": 2,
+          "usage": {},
+          "elapsed_seconds": 1.859,
+          "snapshot": {
+            "returns": [
+              {
+                "return_id": "R-5001",
+                "order_id": "10412",
+                "sku": "SIR-R10",
+                "quantity": 1,
+                "reason": "not_suitable",
+                "comment": "not_suitable",
+                "created_at": "2026-10-06",
+                "status": "created",
+                "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+              }
+            ],
+            "cancelled_orders": []
+          },
+          "run_id": "bc870f9e-7a2a-44da-a3f7-faf7594c92d3"
+        }
+      },
+      {
+        "first": {
+          "route": "return",
+          "status": "done",
+          "stopped": null,
+          "reply": "Заявка на повернення створена: R-5001. Далі: Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару.",
+          "steps": 3,
+          "usage": {},
+          "elapsed_seconds": 1.925,
+          "snapshot": {
+            "returns": [
+              {
+                "return_id": "R-5001",
+                "order_id": "10412",
+                "sku": "SIR-R10",
+                "quantity": 1,
+                "reason": "not_suitable",
+                "comment": "not_suitable",
+                "created_at": "2026-10-06",
+                "status": "created",
+                "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+              }
+            ],
+            "cancelled_orders": []
+          },
+          "run_id": "6a4a8f2a-8804-46ec-9dfd-bd89a4e90747"
+        },
+        "repeat": {
+          "route": "return",
+          "status": "done",
+          "stopped": "already_returned",
+          "reply": "Заявка вже існує: R-5001. Повторну заявку не створено.",
+          "steps": 2,
+          "usage": {},
+          "elapsed_seconds": 2.037,
+          "snapshot": {
+            "returns": [
+              {
+                "return_id": "R-5001",
+                "order_id": "10412",
+                "sku": "SIR-R10",
+                "quantity": 1,
+                "reason": "not_suitable",
+                "comment": "not_suitable",
+                "created_at": "2026-10-06",
+                "status": "created",
+                "next_steps": "Надішліть товар на склад, зазначивши номер повернення на упаковці. Кошти повертаються протягом 7 банківських днів після надходження товару."
+              }
+            ],
+            "cancelled_orders": []
+          },
+          "run_id": "466ce315-a471-4277-a774-f0adc54dc805"
+        }
+      }
+    ]
+  },
+  "agent": {
+    "r01": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.071,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.12,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.246,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r02": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.406,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.371,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.242,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r03": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.374,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.436,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.255,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r04": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.384,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.777,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.137,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r05": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.856,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.937,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.933,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r06": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.769,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.039,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.131,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r07": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.838,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.937,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.973,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r08": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.118,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.051,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.949,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r09": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.052,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.93,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.948,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r10": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.736,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.755,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.03,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r11": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.045,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.842,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.836,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r12": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.84,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.361,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.952,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r13": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.022,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.042,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.044,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r14": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.071,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.029,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.83,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r15": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.863,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.943,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.038,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r17": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.937,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.15,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.834,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r18": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.857,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.054,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.033,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r19": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.924,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.953,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.039,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ],
+    "r20": [
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 1.949,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.035,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      },
+      {
+        "stopped": "error",
+        "answer": "Не вдалося отримати відповідь від мовної моделі. Спробуйте ще раз пізніше.",
+        "rounds": 0,
+        "calls": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "elapsed_seconds": 2.053,
+        "snapshot": {
+          "returns": [],
+          "cancelled_orders": []
+        }
+      }
+    ]
+  }
+}
