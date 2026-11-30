@@ -7,7 +7,7 @@
 повідомлення для моделі з інструкції, звернення клієнта і фактів,
 і тут вирішується, що з результатом не так.
 
-Функції нижче — заготовки. Рішення з розділу 2 практичної роботи:
+Рішення з розділу 2 практичної роботи реалізовані нижче:
 
 * що в системній інструкції: від чийого імені, якою мовою, якої
   довжини, що робити з фактами (спиратися лише на них) і що робити,
@@ -69,11 +69,4 @@ def check(text: str, sample: dict) -> list[str]:
         warnings.append("Чернетка коротша за звичайну відповідь; перевірте повноту.")
     if len(text) > 3000:
         warnings.append("Чернетка надто довга; скоротіть її перед надсиланням.")
-    facts = " ".join(str(fact) for fact in (sample.get("facts") or []))
-    for fact in sample.get("facts") or []:
-        value = str(fact)
-        tokens = [p for p in value.split() if any(ch.isdigit() for ch in p)]
-        for token in tokens:
-            if token.rstrip(".,;:") not in text and token not in text:
-                continue
     return warnings

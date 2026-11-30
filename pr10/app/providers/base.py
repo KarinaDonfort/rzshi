@@ -61,7 +61,7 @@ class Result:
     model: str
     usage: dict | None = None
     finish_reason: str | None = None
-    elapsed: float | None = None
+    elapsed: dict[str, float | None] | None = None
     fallback: bool = False
 
 

@@ -6,7 +6,8 @@
 повторити, зачекати, перейти на запасний варіант — тут не вирішується:
 це справа шлюзу.
 
-Клас нижче — заготовка. Рішення з розділу 2 практичної роботи:
+Клас інкапсулює SDK, перекладає помилки в контракт провайдера й завжди
+вимикає автоматичні повтори SDK, залишаючи їх шлюзу:
 
 * який виняток SDK у який `kind` перетворюється і який із них
   `retryable`: `APITimeoutError`, `RateLimitError` (429),
@@ -32,7 +33,8 @@
 власний `LLMError`, а зводить усе до `ProviderError`.
 """
 
-import os
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Iterator
 
 from .base import Chunk, ProviderError, Request, Result
@@ -90,7 +92,6 @@ class OpenAICompatProvider:
                 temperature=request.temperature,
                 max_tokens=request.max_tokens,
                 stream=True,
-                stream_options={"include_usage": True},
             )
             try:
                 for chunk in stream:
@@ -129,7 +130,16 @@ class OpenAICompatProvider:
                     try:
                         retry_after = float(value)
                     except ValueError:
-                        pass
+                        try:
+                            retry_at = parsedate_to_datetime(value)
+                            if retry_at.tzinfo is None:
+                                retry_at = retry_at.replace(tzinfo=timezone.utc)
+                            retry_after = max(
+                                0.0,
+                                (retry_at - datetime.now(timezone.utc)).total_seconds(),
+                            )
+                        except (TypeError, ValueError, OverflowError):
+                            retry_after = None
             return ProviderError("rate_limit", "Провайдер тимчасово перевантажений.",
                                  retryable=True, retry_after=retry_after,
                                  detail=f"{type(exc).__name__}: HTTP 429")

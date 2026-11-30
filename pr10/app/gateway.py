@@ -23,7 +23,7 @@
 звідки прийшов запит (сторінка, тест, скрипт). Він знає лише
 `providers.base`.
 
-Функції нижче — заготовки. Рішення з розділу 2 практичної роботи:
+Рішення з розділу 2 практичної роботи реалізовані нижче:
 
 * три таймаути — на спробу, на бездіяльність, на весь запит. Який
   ловить що, і що стається, коли спливає кожен із них посеред
@@ -130,9 +130,11 @@ def generate(request: Request, on_delta: Callable[[str], None],
     """
     started = time.monotonic()
     last_error: ProviderError
+    attempts_used = 0
 
     def run_attempt(provider: Provider, provider_name: str, fallback: bool,
                     attempt_number: int) -> tuple[Result | None, ProviderError | None, dict]:
+        nonlocal attempts_used
         if is_cancelled():
             return None, ProviderError("cancelled", "Генерацію скасовано.", retryable=False,
                                        detail="Cancellation requested"), {}
@@ -148,11 +150,12 @@ def generate(request: Request, on_delta: Callable[[str], None],
                                            retryable=True, detail="Gateway queue wait timeout"), {}
             time.sleep(min(0.05, remaining))
 
+        attempts_used += 1
         events: queue.Queue = queue.Queue()
         stop = threading.Event()
         attempt_started = time.monotonic()
         on_status({"status": "running", "attempt": attempt_number, "provider": provider_name,
-                   "fallback": fallback, "detail": "генерація"})
+                   "attempts": attempts_used, "fallback": fallback, "detail": "генерація"})
         first_at: float | None = None
         last_chunk = attempt_started
         received_any = False
@@ -170,7 +173,7 @@ def generate(request: Request, on_delta: Callable[[str], None],
                     events.put(("chunk", chunk))
             except ProviderError as exc:
                 events.put(("error", exc))
-            except BaseException as exc:
+            except Exception as exc:
                 events.put(("error", ProviderError("unknown", "Сталася неочікувана помилка сервісу моделі.",
                                                    retryable=False,
                                                    detail=f"{type(exc).__name__}: {str(exc)[:300]}")))
@@ -255,7 +258,7 @@ def generate(request: Request, on_delta: Callable[[str], None],
                                         elapsed={"first_token": first_at, "total": total})
                         return result, None, {"first_token": first_at, "total": total,
                                               "received_any": received_any}
-        except BaseException:
+        except Exception:
             stop.set()
             raise
 
@@ -307,6 +310,7 @@ def generate(request: Request, on_delta: Callable[[str], None],
                             BACKOFF_BASE * (2 ** (attempt - 1))) * random.uniform(0.5, 1.5)
                 delay = min(delay, max(0.0, remaining))
             on_status({"status": "running", "attempt": attempt + 1,
+                       "attempts": attempts_used,
                        "provider": getattr(primary, "name", PROVIDER),
                        "fallback": False, "detail": f"пауза перед повтором {delay:.1f} с"})
             if is_cancelled():
@@ -321,6 +325,7 @@ def generate(request: Request, on_delta: Callable[[str], None],
 
     # Запасний варіант запускається один раз після основних спроб.
     if FALLBACK != "none":
+        fallback_error: ProviderError | None = None
         try:
             fallback_provider = make_provider(FALLBACK)
         except ProviderError as exc:
@@ -335,6 +340,8 @@ def generate(request: Request, on_delta: Callable[[str], None],
                 return result
             if error and error.kind == "cancelled":
                 raise error
-            last_error = error or locals().get("fallback_error") or last_error
+            last_error = error or fallback_error or last_error
+        elif fallback_error is not None:
+            last_error = fallback_error
 
     raise last_error

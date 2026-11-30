@@ -16,7 +16,7 @@
 дійде до кінцевого статусу. Веб-рівень перетворює це на
 server-sent events; реалізація фонової роботи до цього не торкається.
 
-Заготовки — `start` і `cancel`. Рішення з розділу 2 практичної роботи:
+`start` і `cancel` реалізують фонове виконання та скасування:
 
 * у чому виконувати: потік на чернетку, пул потоків, asyncio-задача?
   Що обмежує кількість одночасних робіт — це чи шлюз;
@@ -195,7 +195,9 @@ def start(sample: dict, client: str) -> Draft:
             if cancel_event.is_set() or draft.status in TERMINAL:
                 return
             draft.status = str(data.get("status") or "running")
-            if data.get("attempt"):
+            if data.get("attempts"):
+                draft.attempts = int(data["attempts"])
+            elif data.get("attempt"):
                 draft.attempts = int(data["attempt"])
             if data.get("provider"):
                 draft.provider = str(data["provider"])
@@ -307,8 +309,11 @@ def start(sample: dict, client: str) -> Draft:
             if should_cancel:
                 return
             emit(draft, "error", draft.error)
-            print(f"[draft {draft.draft_id}] unexpected generation failure: "
-                  f"{type(exc).__name__}: {exc}")
+            import logging
+            logging.getLogger(__name__).exception(
+                "Unexpected generation failure for draft %s", draft.draft_id,
+                exc_info=exc,
+            )
         finally:
             with _lock:
                 _cancel_events.pop(draft.draft_id, None)
