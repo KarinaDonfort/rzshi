@@ -1,0 +1,49 @@
+{
+  "provider": "openai",
+  "model": "gemini-3.8-flash",
+  "orders": 22,
+  "successful_orders": 5,
+  "failed_orders": 17,
+  "provider_attempts": 55,
+  "attempt_outcomes": {
+    "success": 5,
+    "error": 50
+  },
+  "error_kinds": {
+    "rate_limit": 29,
+    "unavailable": 14,
+    "timeout": 7
+  },
+  "retry_after_header": "absent on all 29 rate_limit responses",
+  "usage_confirmed_orders": 5,
+  "usage_confirmed_tokens": {
+    "input": 1310,
+    "output": 229
+  },
+  "usage_confirmed_cost_usd": 0.000965,
+  "application_budget_spent_usd": 0.005927,
+  "daily_budget_limit_usd": 1.0,
+  "complete": false,
+  "follow_up_2026_12_02": {
+    "gateway_probes": [
+      {
+        "model": "gemini-3.8-flash",
+        "result": "timeout",
+        "usage_received": false
+      },
+      {
+        "model": "gemini-flash-latest",
+        "result": "timeout",
+        "usage_received": false
+      }
+    ],
+    "direct_generate_content_probe": {
+      "model": "gemini-flash-latest",
+      "result": "network_timeout",
+      "timeout_seconds": 60,
+      "usage_received": false
+    },
+    "application_budget_spent_usd_today": 0.000160,
+    "additional_live_requests_stopped": true
+  }
+}
