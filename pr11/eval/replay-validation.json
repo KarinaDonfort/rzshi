@@ -1,0 +1,300 @@
+{
+  "args": {
+    "base": "http://127.0.0.1:8012",
+    "orders": 8,
+    "seed": 1,
+    "repeat": 0.5,
+    "client": "replay",
+    "fresh": false,
+    "concurrency": 2,
+    "timeout": 30.0,
+    "out": "eval/replay-validation.json",
+    "compare": null
+  },
+  "health": {
+    "gateway": {
+      "provider": "mock",
+      "fallback": "none",
+      "model": "gemini-3.8-flash",
+      "timeout": 20.0,
+      "idle_timeout": 8.0,
+      "total_timeout": 45.0,
+      "max_attempts": 3,
+      "max_concurrent": 2
+    },
+    "limits": {
+      "per_minute": 100
+    },
+    "cache": {
+      "enabled": true,
+      "ttl_seconds": 3600.0,
+      "max_entries": 500,
+      "file": "state/cache.json"
+    },
+    "budget": {
+      "daily_usd": 1.0,
+      "warn_at": 0.8,
+      "file": "state/budget.json"
+    },
+    "prompt_version": "drafts-v1",
+    "log_file": "logs/app.jsonl"
+  },
+  "sequence": [
+    "d03",
+    "d02",
+    "d02",
+    "d08",
+    "d04",
+    "d03",
+    "d07",
+    "d02"
+  ],
+  "rows": [
+    {
+      "draft_id": "6eeadb68",
+      "request_id": "e99b790cff42",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Олено! На жаль, оформити повернення навушників «Оріон X2» із замовлення 10421 ми не можемо: навушники-вкладиші належної якості поверненню не підлягають з гігієнічних міркувань. Водночас на них діє гарантія 12 місяців — якщо з навушниками трапиться несправність, напишіть нам, і ми приймемо їх на гарантійне обслуговування. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 1,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 81,
+        "completion_tokens": 52,
+        "total_tokens": 133
+      },
+      "elapsed": {
+        "first_token": null,
+        "total": 0.313
+      },
+      "warnings": [],
+      "cached": false,
+      "cost": 0.000154,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:12",
+      "updated_at": "2026-11-30T15:38:12",
+      "events": 56,
+      "wall": 0.5345558999979403
+    },
+    {
+      "draft_id": "bb675e46",
+      "request_id": "4378a31213cc",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Ірино! На жаль, повернути фільтри до «Сіріус R10» ми не зможемо: фільтри належать до витратних матеріалів, а витратні матеріали належної якості поверненню не підлягають. Це стосується обох упаковок із замовлення 10412. Якщо у вас виникнуть інші питання, ми завжди на звʼязку. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 1,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 83,
+        "completion_tokens": 48,
+        "total_tokens": 131
+      },
+      "elapsed": {
+        "first_token": null,
+        "total": 0.296
+      },
+      "warnings": [],
+      "cached": false,
+      "cost": 0.000145,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:12",
+      "updated_at": "2026-11-30T15:38:12",
+      "events": 52,
+      "wall": 0.5347838000016054
+    },
+    {
+      "draft_id": "43d82da2",
+      "request_id": "f43e2c6115ed",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Ірино! На жаль, повернути фільтри до «Сіріус R10» ми не зможемо: фільтри належать до витратних матеріалів, а витратні матеріали належної якості поверненню не підлягають. Це стосується обох упаковок із замовлення 10412. Якщо у вас виникнуть інші питання, ми завжди на звʼязку. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 0,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": null,
+      "elapsed": {
+        "first_token": null,
+        "total": 0.0
+      },
+      "warnings": [],
+      "cached": true,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:12",
+      "updated_at": "2026-11-30T15:38:12",
+      "events": 3,
+      "wall": 0.2757264999963809
+    },
+    {
+      "draft_id": "4dd8a000",
+      "request_id": "83450885d4f8",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Андрію! На жаль, повернути роутер «Альтаїр AX3» із замовлення 10377 уже не вийде: ви отримали його 12 вересня, від отримання минуло 24 дні, а товар належної якості повертається протягом 14 днів. Водночас на роутер діє гарантія 24 місяці — якщо виявиться несправність, звертайтеся, і ми приймемо його на гарантійне обслуговування. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 1,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 81,
+        "completion_tokens": 57,
+        "total_tokens": 138
+      },
+      "elapsed": {
+        "first_token": null,
+        "total": 0.339
+      },
+      "warnings": [],
+      "cached": false,
+      "cost": 0.000167,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:12",
+      "updated_at": "2026-11-30T15:38:13",
+      "events": 61,
+      "wall": 0.530929999993532
+    },
+    {
+      "draft_id": "6b0f1bb3",
+      "request_id": "f5f160910926",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Олено! Прикро, що лівий навушник перестав заряджатися. Ми оформили заявку на повернення за дефектом R-5002 для навушників «Оріон X2» із замовлення 10421 — гарантія на них діє. Надішліть навушники Новою поштою на відділення № 12 у Києві за рахунок магазину: номер експрес-накладної надійде вам окремим повідомленням протягом дня. Після перевірки в сервісному центрі, яка триває до 14 днів, ми замінимо навушники або повернемо кошти — на ваш вибір. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 1,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 109,
+        "completion_tokens": 75,
+        "total_tokens": 184
+      },
+      "elapsed": {
+        "first_token": null,
+        "total": 0.447
+      },
+      "warnings": [],
+      "cached": false,
+      "cost": 0.00022,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:13",
+      "updated_at": "2026-11-30T15:38:13",
+      "events": 79,
+      "wall": 0.5310880000033649
+    },
+    {
+      "draft_id": "f1138542",
+      "request_id": "4ca3297e2614",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Олено! На жаль, оформити повернення навушників «Оріон X2» із замовлення 10421 ми не можемо: навушники-вкладиші належної якості поверненню не підлягають з гігієнічних міркувань. Водночас на них діє гарантія 12 місяців — якщо з навушниками трапиться несправність, напишіть нам, і ми приймемо їх на гарантійне обслуговування. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 0,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": null,
+      "elapsed": {
+        "first_token": null,
+        "total": 0.0
+      },
+      "warnings": [],
+      "cached": true,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:13",
+      "updated_at": "2026-11-30T15:38:13",
+      "events": 3,
+      "wall": 0.26828560000285506
+    },
+    {
+      "draft_id": "f774a27b",
+      "request_id": "a697d7e5923f",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Олено! Ваше замовлення 10458 зі смарт-годинником «Вега S» передано Новій пошті 4 жовтня, номер експрес-накладної — 20450012345678. Посилка прямує до відділення № 12 у Києві; зазвичай доставка у відділення триває 1–3 робочі дні, а про прибуття Нова пошта повідомить вам SMS. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 1,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 75,
+        "completion_tokens": 48,
+        "total_tokens": 123
+      },
+      "elapsed": {
+        "first_token": null,
+        "total": 0.283
+      },
+      "warnings": [],
+      "cached": false,
+      "cost": 0.000142,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:13",
+      "updated_at": "2026-11-30T15:38:14",
+      "events": 52,
+      "wall": 0.5252961000078358
+    },
+    {
+      "draft_id": "16f0b79c",
+      "request_id": "a5619cefdfa0",
+      "client": "replay",
+      "status": "done",
+      "text": "Добрий день, Ірино! На жаль, повернути фільтри до «Сіріус R10» ми не зможемо: фільтри належать до витратних матеріалів, а витратні матеріали належної якості поверненню не підлягають. Це стосується обох упаковок із замовлення 10412. Якщо у вас виникнуть інші питання, ми завжди на звʼязку. З повагою, служба підтримки «Сузірʼя».",
+      "attempts": 0,
+      "provider": "mock",
+      "model": "mock-1",
+      "fallback": false,
+      "error": null,
+      "usage": null,
+      "elapsed": {
+        "first_token": null,
+        "total": 0.0
+      },
+      "warnings": [],
+      "cached": true,
+      "cost": 0.0,
+      "cost_estimated": false,
+      "fresh": false,
+      "created_at": "2026-11-30T15:38:13",
+      "updated_at": "2026-11-30T15:38:13",
+      "events": 3,
+      "wall": 0.2684732000052463
+    }
+  ],
+  "summary": {
+    "orders": 8,
+    "statuses": {
+      "done": 8
+    },
+    "cached_hits": 3,
+    "provider_attempts": 5,
+    "fallbacks": 0,
+    "tokens_in": 429,
+    "tokens_out": 280,
+    "cost_total": 0.000828,
+    "cost_known_for": 8,
+    "wall_p50": 0.530929999993532,
+    "wall_p95": 0.5347838000016054,
+    "first_token_p50": null,
+    "first_token_p95": null,
+    "wall_total": 1.8622609000012744
+  }
+}

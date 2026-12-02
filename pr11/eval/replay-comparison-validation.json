@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "provider": "mock",
+  "seed": 1,
+  "orders_per_run": 20,
+  "no_cache": {
+    "done": 20,
+    "failed": 0,
+    "cache_hits": 0,
+    "provider_attempts": 20,
+    "input_tokens": 1731,
+    "output_tokens": 1062,
+    "cost_usd": 0.003172,
+    "wall_p50_seconds": 0.263055,
+    "wall_p95_seconds": 0.2656024
+  },
+  "cache_enabled": {
+    "done": 20,
+    "failed": 0,
+    "cache_hits": 12,
+    "provider_attempts": 8,
+    "input_tokens": 694,
+    "output_tokens": 423,
+    "cost_usd": 0.001265,
+    "wall_p50_seconds": 0.2641003,
+    "wall_p95_seconds": 0.2678521
+  },
+  "application_budget_spent_usd": {
+    "no_cache": 0.003172,
+    "cache_enabled": 0.001265
+  },
+  "conclusion": "Caching reduced provider calls, token usage, and estimated cost by about 60%; latency was dominated by API polling interval."
+}
