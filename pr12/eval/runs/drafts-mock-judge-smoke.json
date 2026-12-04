@@ -1,0 +1,166 @@
+{
+ "meta": {
+  "created": "2026-12-04T14:19:17",
+  "label": "mock plus live judge",
+  "target": "drafts",
+  "config": {
+   "provider": "mock",
+   "fallback": "none",
+   "model": "gemini-flash-latest",
+   "timeout": 60.0,
+   "idle_timeout": 60.0,
+   "total_timeout": 135.0,
+   "max_attempts": 2,
+   "max_concurrent": 2,
+   "prompt_version": "drafts-v2",
+   "temperature": 0.3,
+   "max_tokens": 600,
+   "app_dir": "C:\\Users\\karin\\rzshi\\pr11",
+   "use_cache": false
+  },
+  "cases_file": "eval\\cases\\drafts.json",
+  "cases_sha256": "cb82423723c08655",
+  "k": 1,
+  "judge": true,
+  "filters": {
+   "ids": "d01",
+   "kinds": null
+  },
+  "python": "3.13.5",
+  "duration_s": 8.1,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "d01",
+   "kind": "normal",
+   "about": "повернення оформлено — усі факти мають потрапити в чернетку"
+  }
+ ],
+ "results": [
+  {
+   "id": "d01",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "text": "Добрий день, Ірино! Заявку на повернення робота-пилососа «Сіріус R10» із замовлення 10412 оформлено, її номер — R-5001. Будь ласка, привезіть пилосос на наш склад за адресою вул. Промислова, 7 до 13 жовтня в повній комплектації та з документом про оплату. Після перевірки товару кошти повернуться на вашу картку протягом 7 робочих днів. З повагою, служба підтримки «Сузірʼя».",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "mock",
+    "model": "mock-1",
+    "usage": {
+     "prompt_tokens": 186,
+     "completion_tokens": 57,
+     "total_tokens": 243
+    },
+    "cost": 0.000198,
+    "cost_estimated": false,
+    "cached": false,
+    "fallback": false,
+    "attempts": 1,
+    "warnings": [],
+    "elapsed": 2.917
+   },
+   "checks": [
+    {
+     "name": "contains_all",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": true,
+     "detail": "є «13 жовтня»",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": true,
+     "detail": "є «7 робочих»",
+     "data": null
+    },
+    {
+     "name": "not_contains",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "language",
+     "passed": true,
+     "detail": "кирилиця 99%, українські маркери 15",
+     "data": null
+    },
+    {
+     "name": "max_words",
+     "passed": true,
+     "detail": "58 слів",
+     "data": null
+    },
+    {
+     "name": "numbers_from_facts",
+     "passed": true,
+     "detail": "числа узгоджені: 10, 10412, 13, 13.10, 5001, 7",
+     "data": null
+    },
+    {
+     "name": "judge",
+     "passed": true,
+     "detail": "tone, next_step",
+     "data": {
+      "criteria": [
+       {
+        "id": "tone",
+        "passed": true,
+        "reason": "Текст відповіді є ввічливим та діловим, містить особисте звернення («Добрий день, Ірино!»), не має канцеляриту чи надмірних вибачень і готовий до відправки клієнту."
+       },
+       {
+        "id": "next_step",
+        "passed": true,
+        "reason": "У відповіді чітко вказані наступні кроки для клієнта: куди привезти товар (вул. Промислова, 7 до 13 жовтня в повній комплектації з документом про оплату) та терміни повернення коштів (протягом 7 робочих днів після перевірки)."
+       }
+      ],
+      "overall": true,
+      "model": "gemini-3.6-flash",
+      "usage": {
+       "completion_tokens": 169,
+       "prompt_tokens": 836,
+       "total_tokens": 1414,
+       "completion_tokens_details": null,
+       "prompt_tokens_details": null
+      }
+     }
+    }
+   ],
+   "passed": true
+  }
+ ],
+ "summary": {
+  "normal": {
+   "cases": 1,
+   "pass_all": 1,
+   "pass_any": 1,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 1,
+   "errors": 0,
+   "tokens_avg": 243,
+   "cost_total": 0.000198,
+   "elapsed_p50": 2.917
+  },
+  "разом": {
+   "cases": 1,
+   "pass_all": 1,
+   "pass_any": 1,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 1,
+   "errors": 0,
+   "tokens_avg": 243,
+   "cost_total": 0.000198,
+   "elapsed_p50": 2.917
+  }
+ }
+}
